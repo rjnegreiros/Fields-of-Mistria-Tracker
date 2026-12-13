@@ -1100,6 +1100,100 @@
       font-size: 13px;
     }
   </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    /* Google Drive Cloud Sync UI */
+    .cloud-sync-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #d8d3c8);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    body.dark .cloud-sync-box {
+      background: #1f241c;
+      border-color: #3a4235;
+    }
+    .btn-drive {
+      background: #1a73e8;
+      color: #ffffff !important;
+      border: none !important;
+      font-weight: 600;
+    }
+    .btn-drive:hover {
+      background: #1557b0;
+    }
+    .btn-drive.connected {
+      background: #188038;
+    }
+    .btn-drive.connected:hover {
+      background: #13682d;
+    }
+    .btn-drive.warning {
+      background: #d97706;
+    }
+    .cloud-status-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted, #6b7280);
+      white-space: nowrap;
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-icon-sm {
+      padding: 6px 8px !important;
+      font-size: 13px !important;
+      line-height: 1;
+    }
+    #modal-drive-config {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #modal-drive-config.open {
+      display: flex;
+    }
+    #modal-drive-config .drive-modal-card {
+      background: var(--card, #ffffff);
+      color: var(--text, #1f2937);
+      border: 1px solid var(--border, #d8d3c8);
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    body.dark #modal-drive-config .drive-modal-card {
+      background: #1f2319;
+      color: #f3eed9;
+      border-color: #5c6046;
+    }
+    #modal-drive-config input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--bg, #f8fafc);
+      color: inherit;
+      font-family: monospace;
+      font-size: 12.5px;
+    }
+    body.dark #modal-drive-config input {
+      background: #151811;
+      border-color: #5c6046;
+    }
+  </style>
 </head>
 <body>
   <div id="drop-overlay">
@@ -1146,9 +1240,45 @@
         <button class="btn" onclick="syncFromWorkbook()" title="Substituir marcações locais pelos valores Yes/No originais da planilha carregada">
           🔄 Sincronizar da Planilha
         </button>
+        <div class="cloud-sync-box" id="drive-sync-box">
+          <button class="btn btn-drive" id="btn-drive-connect" onclick="handleDriveButtonClick()" title="Salvar e carregar seu progresso pessoal no seu Google Drive">
+            ☁️ Conectar Google Drive
+          </button>
+          <span class="cloud-status-pill" id="drive-sync-status">Local (Navegador)</span>
+          <button class="btn btn-icon-sm" onclick="openDriveConfigModal()" title="Configurar Google OAuth Client ID">⚙️</button>
+          <button class="btn btn-icon-sm" onclick="exportJsonBackup()" title="Baixar backup completo em .json">⬇️</button>
+          <button class="btn btn-icon-sm" onclick="document.getElementById('json-backup-input').click()" title="Restaurar backup .json">⬆️</button>
+          <input type="file" id="json-backup-input" accept=".json" style="display:none" onchange="importJsonBackup(event)" />
+        </div>
         <button class="btn" id="theme-btn" onclick="toggleTheme()" title="Alternar tema claro/escuro">
           🌙 Tema Escuro
         </button>
+      </div>
+
+      <!-- Modal de Configuração do Google OAuth Client ID -->
+      <div id="modal-drive-config" onclick="if(event.target===this) closeDriveConfigModal()">
+        <div class="drive-modal-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:16px;">☁️ Configuração — Google Drive Sync</strong>
+            <button class="btn btn-icon-sm" onclick="closeDriveConfigModal()">✖</button>
+          </div>
+          <p style="font-size:13px; margin:0; line-height:1.45; opacity:0.9;">
+            Cole abaixo o <strong>ID do Cliente OAuth 2.0</strong> gerado no Google Cloud Console (escopo <code>drive.appdata</code>). Se você é o dono do site, também pode fixá-lo diretamente na constante <code>DEFAULT_GOOGLE_CLIENT_ID</code> do HTML.
+          </p>
+          <div>
+            <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Google OAuth 2.0 Client ID:</label>
+            <input type="text" id="input-google-client-id" placeholder="1234567890-abcxyz.apps.googleusercontent.com" />
+          </div>
+          <div style="font-size:12px; opacity:0.85; background:rgba(128,128,128,0.12); padding:8px 10px; border-radius:6px;">
+            <strong>Origem atual desta página:</strong> <code id="current-origin-display"></code><br/>
+            <span>(Cadastre exatamente esta origem em "Origens JavaScript autorizadas" no Google Cloud)</span>
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+            <button class="btn" id="btn-drive-disconnect" onclick="disconnectGoogleDrive()" style="display:none; margin-right:auto; color:#dc2626;">Desconectar Conta</button>
+            <button class="btn" onclick="closeDriveConfigModal()">Cancelar</button>
+            <button class="btn btn-drive" onclick="saveDriveClientIdAndConnect()">Salvar e Conectar</button>
+          </div>
+        </div>
       </div>
     </div>
     <nav class="tabs-bar" id="tabs-bar"></nav>
@@ -1410,6 +1540,9 @@
       if (checkCol) {
         row[checkCol] = checked ? 'Yes' : 'No';
       }
+      if (typeof window.scheduleDriveCloudSync === 'function') {
+        window.scheduleDriveCloudSync();
+      }
     }
 
     function syncFromWorkbook() {
@@ -1418,12 +1551,18 @@
       localStorage.removeItem(STORAGE_KEY_PROGRESS);
       renderAll();
       showToast('🔄 Progresso sincronizado com a planilha!');
+      if (typeof window.scheduleDriveCloudSync === 'function') {
+        window.scheduleDriveCloudSync();
+      }
     }
 
     function toggleTheme() {
       const isDark = document.body.classList.toggle('dark');
       localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
       document.getElementById('theme-btn').textContent = isDark ? '☀️ Tema Claro' : '🌙 Tema Escuro';
+      if (typeof window.scheduleDriveCloudSync === 'function') {
+        window.scheduleDriveCloudSync();
+      }
     }
     if (localStorage.getItem(STORAGE_KEY_THEME) === 'dark') {
       document.body.classList.add('dark');
@@ -2735,6 +2874,9 @@
       document.getElementById("btn-add-pin").classList.remove("active");
       viewport.classList.remove("add-pin-mode");
       showToast(`📍 Pin "${nome}" adicionado ao mapa!`);
+      if (typeof window.scheduleDriveCloudSync === 'function') {
+        window.scheduleDriveCloudSync();
+      }
     });
 
     document.getElementById("btn-export-json").addEventListener("click", async () => {
@@ -3081,6 +3223,9 @@
 
         statusEl.style.color = "#00b894";
         statusEl.textContent = `✅ Save importado! (${progress.caught.length} itens detectados | ${markedNow} marcados agora — troque de aba para sincronizar as demais)`;
+        if (typeof window.scheduleDriveCloudSync === 'function') {
+          window.scheduleDriveCloudSync();
+        }
       } catch (err) {
         console.error("Erro ao processar .sav:", err);
         statusEl.style.color = "#d63031";
@@ -3089,6 +3234,428 @@
         fileInput.value = "";
       }
     });
+  }
+})();
+</script>
+
+<script>
+// =========================================================================
+// INTEGRAÇÃO GOOGLE DRIVE API v3 + OAUTH 2.0 (CLIENT-SIDE)
+// =========================================================================
+(function () {
+  // 👉 COLE AQUI O SEU CLIENT ID DO GOOGLE CLOUD CONSOLE ANTES DE PUBLICAR:
+  const DEFAULT_GOOGLE_CLIENT_ID = "COLE_SEU_CLIENT_ID_AQUI.apps.googleusercontent.com";
+
+  const DRIVE_CLIENT_ID_KEY = "fom_google_oauth_client_id_v1";
+  const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
+  const DRIVE_STATE_FILENAME = "fom_tracker_cloud_state_v1.json";
+  const SAV_CACHE_KEY = "fom_imported_sav_cache_v1";
+
+  let tokenClient = null;
+  let accessToken = null;
+  let driveFileId = null;
+  let syncDebounceTimer = null;
+  let isSyncing = false;
+
+  function getActiveClientId() {
+    const saved = (localStorage.getItem(DRIVE_CLIENT_ID_KEY) || "").trim();
+    if (saved) return saved;
+    if (DEFAULT_GOOGLE_CLIENT_ID && !DEFAULT_GOOGLE_CLIENT_ID.startsWith("COLE_SEU_")) {
+      return DEFAULT_GOOGLE_CLIENT_ID.trim();
+    }
+    return "";
+  }
+
+  function updateDriveUI(state, text) {
+    const btn = document.getElementById("btn-drive-connect");
+    const status = document.getElementById("drive-sync-status");
+    const disconnectBtn = document.getElementById("btn-drive-disconnect");
+    if (!btn || !status) return;
+
+    btn.classList.remove("connected", "warning");
+
+    if (state === "connected") {
+      btn.classList.add("connected");
+      btn.textContent = "☁️ Sincronizar Drive";
+      if (disconnectBtn) disconnectBtn.style.display = "inline-flex";
+    } else if (state === "expired") {
+      btn.classList.add("warning");
+      btn.textContent = "⚠️ Reconectar Drive";
+      if (disconnectBtn) disconnectBtn.style.display = "inline-flex";
+    } else if (state === "iframe") {
+      btn.textContent = "↗️ Abrir p/ Sincronizar Drive";
+      if (disconnectBtn) disconnectBtn.style.display = "none";
+    } else {
+      btn.textContent = "☁️ Conectar Google Drive";
+      if (disconnectBtn) disconnectBtn.style.display = "none";
+    }
+
+    if (text) {
+      status.textContent = text;
+      status.title = text;
+    }
+  }
+
+  function buildFullStatePayload() {
+    let customPins = [];
+    try {
+      customPins = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_PINS) || "[]");
+    } catch (_) {}
+
+    let savCache = null;
+    try {
+      const rawSav = localStorage.getItem(SAV_CACHE_KEY);
+      if (rawSav) savCache = JSON.parse(rawSav);
+    } catch (_) {}
+
+    return {
+      app: "FieldsOfMistriaTracker",
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      progressMap: progressMap || {},
+      customPins: Array.isArray(customPins) ? customPins : [],
+      savCache: savCache,
+      theme: document.body.classList.contains("dark") ? "dark" : "light"
+    };
+  }
+
+  function applyFullStatePayload(payload) {
+    if (!payload || typeof payload !== "object") return;
+
+    if (payload.progressMap && typeof payload.progressMap === "object") {
+      progressMap = payload.progressMap;
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressMap));
+    }
+
+    if (Array.isArray(payload.customPins)) {
+      localStorage.setItem(STORAGE_KEY_CUSTOM_PINS, JSON.stringify(payload.customPins));
+      if (typeof MARCADORES !== "undefined" && Array.isArray(MARCADORES)) {
+        MARCADORES = MARCADORES.filter(m => !m.custom).concat(payload.customPins);
+        if (typeof renderMarcadores === "function") renderMarcadores();
+      }
+    }
+
+    if (payload.savCache && typeof payload.savCache === "object") {
+      localStorage.setItem(SAV_CACHE_KEY, JSON.stringify(payload.savCache));
+    } else if (payload.savCache === null) {
+      localStorage.removeItem(SAV_CACHE_KEY);
+    }
+
+    if (payload.theme === "dark" || payload.theme === "light") {
+      const wantDark = payload.theme === "dark";
+      document.body.classList.toggle("dark", wantDark);
+      localStorage.setItem(STORAGE_KEY_THEME, payload.theme);
+      const themeBtn = document.getElementById("theme-btn");
+      if (themeBtn) themeBtn.textContent = wantDark ? "☀️ Tema Claro" : "🌙 Tema Escuro";
+    }
+
+    if (typeof renderAll === "function") {
+      renderAll();
+    }
+  }
+
+  async function driveApiFetch(url, options = {}) {
+    const headers = new Headers(options.headers || {});
+    headers.set("Authorization", `Bearer ${accessToken}`);
+    const res = await fetch(url, { ...options, headers });
+    if (res.status === 401) {
+      accessToken = null;
+      updateDriveUI("expired", "Sessão expirada");
+      throw new Error("Token OAuth expirado. Clique em Reconectar Drive.");
+    }
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Google Drive API (${res.status}): ${errText}`);
+    }
+    return res;
+  }
+
+  async function findCloudStateFile() {
+    const q = encodeURIComponent(`name='${DRIVE_STATE_FILENAME}' and trashed=false`);
+    const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)&pageSize=1`;
+    const res = await driveApiFetch(url);
+    const data = await res.json();
+    return (data.files && data.files.length > 0) ? data.files[0] : null;
+  }
+
+  async function downloadCloudStateFile(fileId) {
+    const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`;
+    const res = await driveApiFetch(url);
+    return await res.json();
+  }
+
+  async function createCloudStateFile(payload) {
+    const metadata = {
+      name: DRIVE_STATE_FILENAME,
+      parents: ["appDataFolder"],
+      mimeType: "application/json"
+    };
+    const boundary = "-------fom_tracker_boundary_" + Date.now();
+    const body =
+      `--${boundary}
+` +
+      `Content-Type: application/json; charset=UTF-8
+
+` +
+      `${JSON.stringify(metadata)}
+` +
+      `--${boundary}
+` +
+      `Content-Type: application/json; charset=UTF-8
+
+` +
+      `${JSON.stringify(payload)}
+` +
+      `--${boundary}--`;
+
+    const res = await driveApiFetch(
+      "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": `multipart/related; boundary=${boundary}`
+        },
+        body
+      }
+    );
+    const created = await res.json();
+    driveFileId = created.id;
+    return created;
+  }
+
+  async function updateCloudStateFile(fileId, payload) {
+    const url = `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=media&fields=id,modifiedTime`;
+    const res = await driveApiFetch(url, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json; charset=UTF-8"
+      },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  function formatTimeNow() {
+    const d = new Date();
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  async function initialSyncAfterAuth() {
+    if (isSyncing) return;
+    isSyncing = true;
+    updateDriveUI("connected", "⏳ Verificando nuvem...");
+
+    try {
+      const existing = await findCloudStateFile();
+      const localPayload = buildFullStatePayload();
+      const localCheckedCount = Object.values(localPayload.progressMap).filter(Boolean).length;
+
+      if (!existing) {
+        await createCloudStateFile(localPayload);
+        updateDriveUI("connected", `☁️ Criado no Drive • ${formatTimeNow()}`);
+        showToast("☁️ Conectado! Progresso inicial salvo no seu Google Drive.");
+      } else {
+        driveFileId = existing.id;
+        const cloudPayload = await downloadCloudStateFile(driveFileId);
+        const cloudCheckedCount = Object.values(cloudPayload.progressMap || {}).filter(Boolean).length;
+
+        if (localCheckedCount === 0 && cloudCheckedCount > 0) {
+          applyFullStatePayload(cloudPayload);
+          updateDriveUI("connected", `☁️ Restaurado (${cloudCheckedCount} itens)`);
+          showToast(`☁️ Progresso restaurado do Google Drive (${cloudCheckedCount} itens)!`);
+        } else if (
+          localCheckedCount > 0 &&
+          cloudCheckedCount > 0 &&
+          JSON.stringify(localPayload.progressMap) !== JSON.stringify(cloudPayload.progressMap)
+        ) {
+          const cloudDate = cloudPayload.updatedAt
+            ? new Date(cloudPayload.updatedAt).toLocaleString()
+            : "data desconhecida";
+          const useCloud = confirm(
+            `Encontramos um progresso salvo no seu Google Drive (${cloudCheckedCount} itens marcados em ${cloudDate}).
+
+` +
+            `• Clique em OK para CARREGAR o progresso da nuvem (recomendado).
+` +
+            `• Clique em Cancelar para SOBRESCREVER a nuvem com o seu progresso local atual (${localCheckedCount} itens).`
+          );
+          if (useCloud) {
+            applyFullStatePayload(cloudPayload);
+            updateDriveUI("connected", `☁️ Sincronizado • ${formatTimeNow()}`);
+            showToast("☁️ Progresso da nuvem carregado!");
+          } else {
+            await updateCloudStateFile(driveFileId, localPayload);
+            updateDriveUI("connected", `☁️ Nuvem atualizada • ${formatTimeNow()}`);
+            showToast("☁️ Progresso local enviado para o Google Drive!");
+          }
+        } else {
+          // Mesma base ou nuvem vazia: garante nuvem atualizada
+          await updateCloudStateFile(driveFileId, localPayload);
+          updateDriveUI("connected", `☁️ Sincronizado • ${formatTimeNow()}`);
+          showToast("☁️ Google Drive sincronizado!");
+        }
+      }
+    } catch (err) {
+      console.error("Erro na sincronização inicial com Google Drive:", err);
+      updateDriveUI("expired", "❌ Falha na sincronização");
+      showToast(`❌ ${err.message}`);
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  async function pushStateToDriveNow() {
+    if (!accessToken || isSyncing) return;
+    isSyncing = true;
+    updateDriveUI("connected", "⏳ Salvando no Drive...");
+    try {
+      const payload = buildFullStatePayload();
+      if (!driveFileId) {
+        const existing = await findCloudStateFile();
+        if (existing) driveFileId = existing.id;
+      }
+      if (driveFileId) {
+        await updateCloudStateFile(driveFileId, payload);
+      } else {
+        await createCloudStateFile(payload);
+      }
+      updateDriveUI("connected", `☁️ Salvo • ${formatTimeNow()}`);
+    } catch (err) {
+      console.error("Erro ao salvar no Google Drive:", err);
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  window.scheduleDriveCloudSync = function () {
+    if (!accessToken) return;
+    clearTimeout(syncDebounceTimer);
+    updateDriveUI("connected", "⏳ Alteração pendente...");
+    syncDebounceTimer = setTimeout(() => {
+      pushStateToDriveNow();
+    }, 2200);
+  };
+
+  function ensureTokenClient(clientId) {
+    if (!window.google || !google.accounts || !google.accounts.oauth2) {
+      showToast("⏳ Biblioteca do Google ainda carregando, tente em 2 segundos...");
+      return false;
+    }
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: clientId,
+      scope: DRIVE_SCOPE,
+      callback: async (tokenResponse) => {
+        if (tokenResponse && tokenResponse.error) {
+          console.error("OAuth error:", tokenResponse);
+          showToast(`❌ Erro OAuth: ${tokenResponse.error}`);
+          return;
+        }
+        accessToken = tokenResponse.access_token;
+        await initialSyncAfterAuth();
+      }
+    });
+    return true;
+  }
+
+  window.handleDriveButtonClick = function () {
+    // Se estiver embutido em iframe (ex.: Google Sites), abre em nova aba para evitar bloqueio de popup OAuth
+    if (window.self !== window.top) {
+      showToast("↗️ Abrindo em tela cheia para conectar ao Google Drive...");
+      window.open(window.location.href, "_blank", "noopener");
+      return;
+    }
+
+    const clientId = getActiveClientId();
+    if (!clientId) {
+      openDriveConfigModal();
+      return;
+    }
+
+    if (accessToken) {
+      pushStateToDriveNow().then(() => showToast("☁️ Sincronizado manualmente com o Google Drive!"));
+      return;
+    }
+
+    if (!ensureTokenClient(clientId)) return;
+    tokenClient.requestAccessToken({ prompt: "" });
+  };
+
+  window.openDriveConfigModal = function () {
+    const modal = document.getElementById("modal-drive-config");
+    const input = document.getElementById("input-google-client-id");
+    const originEl = document.getElementById("current-origin-display");
+    if (originEl) originEl.textContent = window.location.origin;
+    if (input) input.value = getActiveClientId();
+    if (modal) modal.classList.add("open");
+  };
+
+  window.closeDriveConfigModal = function () {
+    const modal = document.getElementById("modal-drive-config");
+    if (modal) modal.classList.remove("open");
+  };
+
+  window.saveDriveClientIdAndConnect = function () {
+    const input = document.getElementById("input-google-client-id");
+    const val = (input ? input.value : "").trim();
+    if (!val || !val.includes(".apps.googleusercontent.com")) {
+      showToast("⚠️ Insira um Client ID válido (*.apps.googleusercontent.com)");
+      return;
+    }
+    localStorage.setItem(DRIVE_CLIENT_ID_KEY, val);
+    tokenClient = null;
+    closeDriveConfigModal();
+    handleDriveButtonClick();
+  };
+
+  window.disconnectGoogleDrive = function () {
+    if (accessToken && window.google && google.accounts && google.accounts.oauth2) {
+      google.accounts.oauth2.revoke(accessToken, () => {});
+    }
+    accessToken = null;
+    driveFileId = null;
+    tokenClient = null;
+    closeDriveConfigModal();
+    updateDriveUI("disconnected", "Local (Navegador)");
+    showToast("🔌 Conta Google Drive desconectada.");
+  };
+
+  // Backup Manual JSON (Offline / Portátil)
+  window.exportJsonBackup = function () {
+    const payload = buildFullStatePayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Fields_of_Mistria_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("⬇️ Backup .json baixado com sucesso!");
+  };
+
+  window.importJsonBackup = async function (event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      if (!parsed || typeof parsed !== "object" || !parsed.progressMap) {
+        throw new Error("Arquivo JSON inválido ou incompatível com o tracker.");
+      }
+      applyFullStatePayload(parsed);
+      showToast("⬆️ Backup .json restaurado com sucesso!");
+      if (accessToken) {
+        pushStateToDriveNow();
+      }
+    } catch (err) {
+      showToast(`❌ Erro ao importar JSON: ${err.message}`);
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  // Ajusta visual inicial caso esteja dentro do iframe do Google Sites
+  if (window.self !== window.top) {
+    updateDriveUI("iframe", "Modo Incorporado (Google Sites)");
   }
 })();
 </script>

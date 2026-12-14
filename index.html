@@ -1285,9 +1285,9 @@
         <button class="btn" onclick="exportUpdatedXlsx()" title="Baixar a planilha .xlsx com suas caixas de seleção atualizadas">
           💾 Exportar .xlsx
         </button>
-        <button class="btn" onclick="syncFromWorkbook()" title="Substituir marcações locais pelos valores Yes/No originais da planilha carregada">
+        <!-- <button class="btn" onclick="syncFromWorkbook()" title="Substituir marcações locais pelos valores Yes/No originais da planilha carregada">
           🔄 Sincronizar da Planilha
-        </button>
+        </button> -->
 <div class="google-auth-bar" id="google-auth-bar">
           <!-- Estado Desconectado -->
           <button type="button" class="btn btn-google-signin" id="btn-google-login" onclick="handleGoogleAuthAction()" title="Entrar com sua conta Google para sincronizar seu progresso na nuvem">
@@ -1653,7 +1653,7 @@
       }
     }
 
-    function syncFromWorkbook() {
+    /*function syncFromWorkbook() {
       if (!confirm('Deseja sobrescrever suas marcações salvas no navegador pelos valores (Yes/No) originais da planilha carregada?')) return;
       progressMap = {};
       localStorage.removeItem(STORAGE_KEY_PROGRESS);
@@ -1662,7 +1662,7 @@
       if (typeof window.scheduleDriveCloudSync === 'function') {
         window.scheduleDriveCloudSync();
       }
-    }
+    }*/
 
     function toggleTheme() {
       const isDark = document.body.classList.toggle('dark');

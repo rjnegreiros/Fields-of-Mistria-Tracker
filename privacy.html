@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Fields of Mistria Tracker</title>
+  <style>
+    :root {
+      --bg: #f6f2e9;
+      --surface: #ffffff;
+      --surface-soft: #f1ebdd;
+      --text: #2a2620;
+      --text-muted: #6d6456;
+      --primary: #2f6b55;
+      --primary-hover: #245443;
+      --border: #dfd5c0;
+      --shadow: 0 6px 24px rgba(42, 38, 32, 0.07);
+    }
+    body.dark {
+      --bg: #161a18;
+      --surface: #1f2421;
+      --surface-soft: #272d2a;
+      --text: #ece8df;
+      --text-muted: #a69f91;
+      --primary: #52a384;
+      --primary-hover: #64b897;
+      --border: #343b37;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    header {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover {
+      background: var(--surface-soft);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    main {
+      padding: 28px;
+    }
+    h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-top: 26px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2:first-of-type {
+      margin-top: 0;
+    }
+    p {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+    }
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    code {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .callout {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 0.93rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 16px 28px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    [data-lang="en"] {
+      display: none;
+    }
+    body.lang-en [data-lang="pt"] {
+      display: none;
+    }
+    body.lang-en [data-lang="en"] {
+      display: block;
+    }
+    span[data-lang="en"], a[data-lang="en"] {
+      display: none;
+    }
+    body.lang-en span[data-lang="pt"], body.lang-en a[data-lang="pt"] {
+      display: none;
+    }
+    body.lang-en span[data-lang="en"], body.lang-en a[data-lang="en"] {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>
+          <span data-lang="pt">Política de Privacidade</span>
+          <span data-lang="en">Privacy Policy</span>
+        </h1>
+        <span>
+          Fields of Mistria — Tracker Interativo •
+          <span data-lang="pt">Última atualização: 14 de dezembro de 2026</span>
+          <span data-lang="en">Last updated: December 14, 2026</span>
+        </span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-lang" onclick="toggleLang()">🌐 English</button>
+        <button type="button" class="btn" id="btn-theme" onclick="toggleTheme()">🌙 Tema</button>
+        <a href="./index.html" class="btn btn-primary">
+          <span data-lang="pt">← Voltar ao Tracker</span>
+          <span data-lang="en">← Back to Tracker</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- VERSÃO PORTUGUÊS (BRASIL) -->
+    <main data-lang="pt">
+      <h2>1. Visão Geral</h2>
+      <p>
+        O <strong>Fields of Mistria — Tracker Interativo</strong> (disponível em
+        <code>https://rjnegreiros.github.io/Fields-of-Mistria-Tracker/</code>) é uma aplicação web gratuita, estática e executada inteiramente no navegador do usuário (<em>client-side</em>), criada para auxiliar jogadores a acompanhar coleções, itens do museu, receitas, aldeões e marcadores do mapa.
+      </p>
+      <p>
+        Não operamos servidores próprios, bancos de dados externos, sistemas de rastreamento, cookies de publicidade ou ferramentas de análise de terceiros.
+      </p>
+
+      <h2>2. Dados Acessados via Login com Google (OAuth 2.0)</h2>
+      <p>
+        O uso do aplicativo sem login é totalmente funcional e salva o progresso apenas localmente no seu navegador (<code>localStorage</code>). Caso você opte por conectar sua Conta Google para sincronização na nuvem, o aplicativo solicita exclusivamente os seguintes escopos mínimos:
+      </p>
+      <ul>
+        <li>
+          <strong>Perfil e E-mail (<code>userinfo.profile</code> e <code>userinfo.email</code>):</strong>
+          utilizados apenas para exibir seu nome, endereço de e-mail e foto de perfil na barra superior do tracker, permitindo identificar a conta conectada e facilitar a reconexão automática da sessão.
+        </li>
+        <li>
+          <strong>Pasta Privada do Aplicativo no Google Drive (<code>drive.appdata</code>):</strong>
+          utilizado exclusivamente para criar, ler e atualizar um único arquivo de backup (<code>fom_tracker_cloud_state_v1.json</code>) dentro da pasta oculta dedicada ao aplicativo no seu próprio Google Drive. O tracker <strong>não consegue visualizar, listar, ler ou modificar</strong> nenhum outro arquivo, pasta ou documento da sua conta Google Drive.
+        </li>
+      </ul>
+
+      <h2>3. Processamento Local de Arquivos de Save (<code>.sav</code>) e Backups</h2>
+      <p>
+        Quando você importa um arquivo de save (<code>.sav</code>) do jogo <em>Fields of Mistria</em> ou um backup <code>.json</code>, toda a leitura e extração dos dados ocorre exclusivamente na memória do seu navegador via JavaScript. Nenhum arquivo enviado é transmitido para servidores externos.
+      </p>
+
+      <h2>4. Compartilhamento e Conformidade com Políticas do Google</h2>
+      <div class="callout">
+        O uso e a transferência de informações recebidas das APIs do Google pelo <strong>Fields of Mistria — Tracker Interativo</strong> estão em total conformidade com a
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">Política de Dados do Usuário dos Serviços de API do Google</a>,
+        incluindo os requisitos de <strong>Uso Limitado (Limited Use)</strong>.
+      </div>
+      <ul>
+        <li>Não vendemos, alugamos, comercializamos ou compartilhamos dados de usuários com terceiros.</li>
+        <li>Não utilizamos dados do Google para anúncios, marketing ou treinamento de modelos.</li>
+      </ul>
+
+      <h2>5. Controle, Revogação de Acesso e Exclusão de Dados</h2>
+      <p>Você possui controle total sobre seus dados e pode removê-los a qualquer momento:</p>
+      <ul>
+        <li><strong>Desconectar no Tracker:</strong> clique no botão <em>"Sair"</em> no topo da página para encerrar a sessão e limpar os dados de perfil armazenados no navegador.</li>
+        <li><strong>Revogar Permissões Google:</strong> acesse <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">myaccount.google.com/permissions</a> e remova o acesso do aplicativo a qualquer instante.</li>
+        <li><strong>Excluir Backup na Nuvem:</strong> nas configurações do Google Drive (<em>Gerenciar aplicativos</em>), você pode excluir os dados ocultos associados ao aplicativo.</li>
+      </ul>
+
+      <h2>6. Propriedade Intelectual e Contato</h2>
+      <p>
+        <em>Fields of Mistria</em> é uma marca registrada e propriedade intelectual da <strong>NPC Studio</strong>. Este aplicativo é um projeto independente feito por fã, sem vínculo oficial com os desenvolvedores do jogo.
+      </p>
+      <p>
+        Para dúvidas, sugestões ou solicitações relacionadas à privacidade, acesse o repositório do projeto em:
+        <a href="https://github.com/rjnegreiros/Fields-of-Mistria-Tracker" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">github.com/rjnegreiros/Fields-of-Mistria-Tracker</a>.
+      </p>
+    </main>
+
+    <!-- ENGLISH VERSION -->
+    <main data-lang="en">
+      <h2>1. Overview</h2>
+      <p>
+        <strong>Fields of Mistria — Interactive Tracker</strong> (hosted at
+        <code>https://rjnegreiros.github.io/Fields-of-Mistria-Tracker/</code>) is a free, static, client-side web application built to help players track collections, museum donations, recipes, villagers, and interactive map markers.
+      </p>
+      <p>
+        We do not operate any backend servers, external databases, advertising cookies, or third-party analytics trackers.
+      </p>
+
+      <h2>2. Data Accessed via Google Sign-In (OAuth 2.0)</h2>
+      <p>
+        Using the tracker without signing in is completely functional and stores progress locally in your browser (<code>localStorage</code>). If you choose to sign in with your Google Account for optional cloud synchronization, the application requests only the following minimal scopes:
+      </p>
+      <ul>
+        <li>
+          <strong>Profile &amp; Email (<code>userinfo.profile</code> and <code>userinfo.email</code>):</strong>
+          used solely to display your name, email address, and profile picture in the top bar of the interface so you can identify your active account and reconnect smoothly.
+        </li>
+        <li>
+          <strong>Google Drive App Data Folder (<code>drive.appdata</code>):</strong>
+          used exclusively to create, read, and update a single backup JSON file (<code>fom_tracker_cloud_state_v1.json</code>) inside the hidden application-specific folder in your own Google Drive. The app <strong>cannot see, list, read, or modify</strong> any other files or folders in your Google Drive.
+        </li>
+      </ul>
+
+      <h2>3. Local Processing of Game Save Files (<code>.sav</code>)</h2>
+      <p>
+        When you import a <em>Fields of Mistria</em> save file (<code>.sav</code>) or a local <code>.json</code> backup, all parsing happens 100% locally inside your browser using JavaScript. No game files are ever uploaded to external servers.
+      </p>
+
+      <h2>4. Data Sharing &amp; Google API Services User Data Policy</h2>
+      <div class="callout">
+        <strong>Fields of Mistria — Interactive Tracker</strong>'s use and transfer to any other app of information received from Google APIs will adhere to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">Google API Services User Data Policy</a>,
+        including the <strong>Limited Use</strong> requirements.
+      </div>
+      <ul>
+        <li>We never sell, rent, trade, or share user data with third parties.</li>
+        <li>Google user data is never used for advertising, profiling, or model training.</li>
+      </ul>
+
+      <h2>5. User Control, Revocation &amp; Data Deletion</h2>
+      <p>You retain full control over your data at all times:</p>
+      <ul>
+        <li><strong>Sign Out:</strong> click the <em>"Sair"</em> button in the top bar to revoke the active session token and clear cached profile details from your browser.</li>
+        <li><strong>Revoke Google Access:</strong> visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">myaccount.google.com/permissions</a> to remove app permissions at any time.</li>
+        <li><strong>Delete Cloud Backup:</strong> open Google Drive Settings (<em>Manage Apps</em>) to delete the hidden application data stored in your Drive.</li>
+      </ul>
+
+      <h2>6. Intellectual Property &amp; Contact</h2>
+      <p>
+        <em>Fields of Mistria</em> is a trademark and intellectual property of <strong>NPC Studio</strong>. This tracker is an independent fan-made utility with no official affiliation.
+      </p>
+      <p>
+        For questions or privacy inquiries, please visit the project repository at:
+        <a href="https://github.com/rjnegreiros/Fields-of-Mistria-Tracker" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">github.com/rjnegreiros/Fields-of-Mistria-Tracker</a>.
+      </p>
+    </main>
+
+    <footer>
+      <span>Fields of Mistria — Tracker Interativo</span>
+      <a href="./index.html">https://rjnegreiros.github.io/Fields-of-Mistria-Tracker/</a>
+    </footer>
+  </div>
+
+  <script>
+    (function initTheme() {
+      const savedTheme = localStorage.getItem("fom_tracker_theme_v1");
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+      }
+    })();
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("dark");
+      localStorage.setItem("fom_tracker_theme_v1", isDark ? "dark" : "light");
+    }
+
+    function toggleLang() {
+      const isEn = document.body.classList.toggle("lang-en");
+      const btn = document.getElementById("btn-lang");
+      if (btn) btn.textContent = isEn ? "🌐 Português" : "🌐 English";
+    }
+  </script>
+</body>
+</html>

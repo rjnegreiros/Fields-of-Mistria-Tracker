@@ -1679,13 +1679,13 @@
 
     function getTabIcon(name) {
       const n = name.trim().toLowerCase();
-      if (n === 'fish' || n === 'peixes') return '🐟';
-      if (n === 'insects' || n === 'bug' || n === 'insetos') return '🦋';
-      if (n === 'artifacts' || n === 'artefatos') return '🏺';
+      if (n === 'fish' || n === 'peixes' || n === 'peixe') return '🐟';
+      if (n === 'insects' || n === 'bug' || n === 'insetos' || n === 'bugs') return '🦋';
+      if (n === 'artifacts' || n === 'artefatos' || n === 'artifact') return '🏺';
       if (n === 'forageables' || n === 'forage' || n === 'coletaveis') return '🌿';
-      if (n === 'crop' || n === 'plantacoes') return '🌾';
+      if (n === 'crop' || n === 'plantacoes' || n === 'crops') return '🌾';
       if (n === 'cooking' || n === 'recipes' || n === 'receitas') return '🍲';
-      if (n === 'artifact' || n === 'museu') return '🏛️';
+      if (n === 'museum' || n === 'museu') return '🏛️';
       return '📋';
     }
 

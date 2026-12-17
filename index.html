@@ -2426,7 +2426,7 @@
             const match = clean.match(/^(-?\d+)\s*,\s*(-?\d+)$/);
             if (match) {
               td.style.whiteSpace = 'nowrap';
-              td.innerHTML = `<span title="HP" style="margin-right:8px;">❤️ ${match[1]}</span><span title="Stamina">🤢 ${match[2]}</span>`;
+              td.innerHTML = `<span title="HP" style="margin-right:8px;">❤️ ${match[1]}</span><span title="Stamina"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#4ade80" stroke="#15803d" stroke-width="1.8"/><circle cx="8.5" cy="9.5" r="1.4" fill="#14532d"/><circle cx="15.5" cy="9.5" r="1.4" fill="#14532d"/><path d="M7.5 14c1.1 2.2 2.7 3.3 4.5 3.3s3.4-1.1 4.5-3.3" fill="none" stroke="#14532d" stroke-width="1.8" stroke-linecap="round"/></svg>${match[2]}</span>`;
             } else {
               td.style.color = 'var(--text-muted)';
               td.textContent = clean || '-';
